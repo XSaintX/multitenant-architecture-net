@@ -71,7 +71,7 @@ El diagrama es referencial, pero se requiere que sigan la estructura de multiten
 - API
 
 The project follows Clean Architecture principles, split into 4 layers:
-
+```
 ├── Domain/            # Business entities (POCO classes), no external dependencies
 ├── Application/        # DTOs, service interfaces, use-case logic
 ├── Infrastructure/     # Technical implementation: EF Core, JWT, middlewares
@@ -80,6 +80,7 @@ The project follows Clean Architecture principles, split into 4 layers:
 │   ├── Tenancy/          # Current tenant service (CurrentTenantService)
 │   └── Middlewares/      # Tenant resolution middleware
 └── API/                # Controllers, application configuration (Program.cs)
+```
 
 Dependency rule: inner layers (Domain) never know about or depend on outer layers (Infrastructure, API).
 
