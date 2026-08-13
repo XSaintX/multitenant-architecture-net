@@ -1,0 +1,57 @@
+USE [Challengue1]
+GO
+/****** Object:  Table [dbo].[Org_Users]    Script Date: 8/12/2026 11:09:14 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Org_Users](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[UserId] [int] NULL,
+	[OrganizationId] [int] NULL,
+ CONSTRAINT [PK_Org_Users] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Organizations]    Script Date: 8/12/2026 11:09:14 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Organizations](
+	[OrganizationId] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [varchar](max) NULL,
+	[SlugTenant] [varchar](max) NULL,
+ CONSTRAINT [PK_Organizations] PRIMARY KEY CLUSTERED 
+(
+	[OrganizationId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Users]    Script Date: 8/12/2026 11:09:14 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[UserId] [int] IDENTITY(1,1) NOT NULL,
+	[Email] [varchar](max) NOT NULL,
+	[Password] [varchar](max) NULL,
+ CONSTRAINT [PK_Users] PRIMARY KEY CLUSTERED 
+(
+	[UserId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[Org_Users]  WITH CHECK ADD  CONSTRAINT [FK_Org_Users_Organizations] FOREIGN KEY([OrganizationId])
+REFERENCES [dbo].[Organizations] ([OrganizationId])
+GO
+ALTER TABLE [dbo].[Org_Users] CHECK CONSTRAINT [FK_Org_Users_Organizations]
+GO
+ALTER TABLE [dbo].[Org_Users]  WITH CHECK ADD  CONSTRAINT [FK_Org_Users_Users] FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([UserId])
+GO
+ALTER TABLE [dbo].[Org_Users] CHECK CONSTRAINT [FK_Org_Users_Users]
+GO
